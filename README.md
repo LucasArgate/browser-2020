@@ -1,30 +1,29 @@
-> 🇧🇷 **[Leia a versão técnica explicada em Português (pt-BR)](README.pt-BR.md)** | 🚀 **Continuação 2027:** [LucasArgate/browser-2027](https://github.com/LucasArgate/browser-2027)
+> ðŸ‡§ðŸ‡· **VersÃ£o tÃ©cnica em PortuguÃªs (pt-BR)** | [ðŸ‡ºðŸ‡¸ Original in English](README.md) | ðŸš€ **ContinuaÃ§Ã£o atualizada:** [browser-2027 (pt-BR)](https://github.com/LucasArgate/browser-2027)
 
-It's 2020, and browsers can do amazing stuff.  
+# Coisas que um navegador jÃ¡ fazia em 2020 â˜•ï¸
 
-This repo contains a non-exhaustive list of less-known features implemented in browsers **today**.
+Este repositÃ³rio Ã© a ediÃ§Ã£o brasileira e comentada do clÃ¡ssico [luruke/browser-2020](https://github.com/luruke/browser-2020) (criado por Luigi De Rosa, via fork de [samuelgoto/browser-2020](https://github.com/samuelgoto/browser-2020)).
 
-This list isn't intended for a technical audience; instead it wants to be a "I didn't know we could do that in a browser!" list.
+A lista original nasceu com o objetivo de causar aquele efeito *"eu nÃ£o fazia ideia de que o navegador jÃ¡ fazia isso"*. Aqui, alÃ©m da traduÃ§Ã£o para **pt-BR**, cada recurso traz uma explicaÃ§Ã£o tÃ©cnica direta de **o que a API faz por baixo dos panos** e **como ela evoluiu atÃ© 2026/2027** (quando aplicÃ¡vel).
 
-In many cases, listed features aren't yet part of the standard, and may only be available on certain browsers or configurations.
-
+> **Quer ver o que chegou entre 2021 e 2027** (WebGPU, HTML-in-Canvas, View Transitions, Prompt API, WebMCP, Temporal, Passkeys, Anchor Positioning e mais)? Confira a continuaÃ§Ã£o oficial em **[LucasArgate/browser-2027](https://github.com/LucasArgate/browser-2027)**.
 
 ---
 
 ## [prefers-color-scheme](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme)
-Many OSes provide light or dark color theme (notably dark mode on macOS). Websites can detect the preferred color scheme.
+*Media query* de CSS que lÃª a preferÃªncia de tema do sistema operacional (`light` ou `dark`). Permite adaptar automaticamente a paleta do site sem precisar de JavaScript nem de um botÃ£o manual logo na primeira visita.
 
 ---
 
 ## [prefers-reduced-motion](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion)
-Similarly to dark mode, users in their OS can remove/reduce animations, we can also detect that.
+*Media query* de acessibilidade que detecta se o usuÃ¡rio pediu ao sistema operacional para reduzir animaÃ§Ãµes, transiÃ§Ãµes e efeitos de paralaxe (essencial para quem tem sensibilidade vestibular ou prefere interfaces diretas).
 
 <img src="images/reduce.png" width="800"/>
 
 ---
 
 ## [Payment Request API](https://developers.google.com/web/fundamentals/payments)
-Process payments via native browser UI which will be autofilled with credit card, shipping info etc.
+Padroniza o fluxo de checkout nativo no navegador: em vez de preencher 15 campos de cartÃ£o e endereÃ§o em cada loja, o site solicita o pagamento e o prÃ³prio navegador exibe uma interface nativa jÃ¡ preenchida com cartÃµes e endereÃ§os salvos (ou carteiras como Apple Pay / Google Pay).
 
 <img src="images/payments.png" width="300"/>
 <img src="images/paymentsios.png" width="300"/>
@@ -32,226 +31,227 @@ Process payments via native browser UI which will be autofilled with credit card
 ---
 
 ## [Web Share API](https://web.dev/web-share/)
-Delegate the share of URLs or files to the OS, providing share options based on the installed apps and user preference.
+Aciona a folha nativa de compartilhamento do sistema operacional (`navigator.share()`), permitindo enviar URLs, textos e atÃ© arquivos direto para WhatsApp, Telegram, AirDrop ou qualquer app instalado no aparelho do usuÃ¡rio.
 
 <img src="images/webshare1.png" width="600"/>
 <img src="images/webshare2.png" width="300"/>
 
 ---
 
-## [WebAudio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API)  
-A high level API to allow developers to create and process audio in the browser.  
+## [WebAudio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API)
+Motor de Ã¡udio de baixo nÃ­vel em grafo modular dentro do navegador. Permite sintetizar sons, aplicar filtros, equalizadores, espacializaÃ§Ã£o 3D e anÃ¡lise de espectro em tempo real sem nenhum plugin externo.
 
 ---
 
 ## [Push API](https://developer.mozilla.org/en-US/docs/Web/API/Push_API)
-Browsers can register push notifications. Sending later, at any moment push notifications, those notifications can contain images, buttons and inline replies.
+Permite que aplicaÃ§Ãµes web recebam mensagens enviadas por um servidor mesmo com a aba fechada, disparando notificaÃ§Ãµes nativas do sistema operacional com imagens, botÃµes de aÃ§Ã£o e resposta rÃ¡pida. *(Em 2025/2026 ganhou companhia do Declarative Web Push no Safari, que dispensa Service Worker).*
 
 <img src="images/notification.png" width="600"/>
 
 ---
 
 ## [Service Workers](https://developers.google.com/web/fundamentals/primers/service-workers)
-Among other features, service workers can enable offline browsing and background tasking.
+Um *proxy* programÃ¡vel em JavaScript que roda em segundo plano, separado da thread da pÃ¡gina. Intercepta requisiÃ§Ãµes de rede, gerencia cache local (Cache API), habilita funcionamento *offline-first* e sincronizaÃ§Ã£o em segundo plano (*Background Sync*).
 
-Example:
-- Provide a fallback when internet isn't available.
-- Submitting a form when internet connectivity isn't available, will result in data lost. A service worker can be used to save the data and submit it later when the internet connection is up again.
+Exemplos prÃ¡ticos:
+- Exibir conteÃºdo em cache ou uma pÃ¡gina de fallback quando a conexÃ£o cai.
+- Enfileirar formulÃ¡rios preenchidos offline e reenviar automaticamente assim que a internet voltar.
 
 ---
 
 ## [Web/native app install banners](https://web.dev/customize-install/)
-Display a native banner to encourage users to add the app/website on the home or to install a native app.
+Permite interceptar o evento `beforeinstallprompt` (em navegadores baseados em Chromium) e oferecer um fluxo controlado para instalar o site como PWA na tela inicial ou sugerir o app nativo relacionado.
 
 <img src="images/banner.png" width="300"/>
 
 ---
 
 ## [Get Installed Related Apps API](https://web.dev/get-installed-related-apps/)
-Check if the native app related to your site is already installed.
-
+Permite que o site verifique (`navigator.getInstalledRelatedApps()`) se o app nativo (Android/Windows) vinculado ao mesmo domÃ­nio jÃ¡ estÃ¡ instalado no dispositivo, evitando duplicar notificaÃ§Ãµes ou exibir banners redundantes.
 
 ---
 
 ## [WebXR](https://developer.mozilla.org/en-US/docs/Web/API/WebXR_Device_API)
-Allows to run VR/AR on the web.
+API de Realidade Virtual (VR) e Realidade Aumentada (AR) direto no navegador, conectando o renderizador WebGL/WebGPU a Ã³culos e sensores espaciais. *(Em 2026/2027 evoluiu com hand tracking, depth sensing e detecÃ§Ã£o de planos).*
 
 ---
 
 ## [Picture-in-Picture (PiP)](https://developers.google.com/web/updates/2018/10/watch-video-using-picture-in-picture)
-Consent to play a video and detach it from the current page, staying sticky and always visible.
+Desacopla um elemento `<video>` da aba atual para uma janela flutuante sempre no topo da tela, permitindo continuar assistindo enquanto navega em outras abas ou aplicativos. *(Hoje existe tambÃ©m a Document Picture-in-Picture API, que flutua qualquer HTML).*
 
 <img src="images/pip.png" width="800"/>
 
 ---
 
 ## [Media Session API](https://developers.google.com/web/updates/2017/02/media-session)
-Customize media notifications by providing metadata and actions.
+Integra players web aos controles nativos de mÃ­dia do sistema operacional (tela de bloqueio, barra de notificaÃ§Ãµes, teclas multimÃ­dia do teclado e fones Bluetooth), expondo tÃ­tulo, artista, capa e aÃ§Ãµes como avanÃ§ar, retroceder ou pausar.
 
 <img src="images/with-media-session.png" width="400"/>
 
 ---
 
-
 ## [Media Source Extensions (MSE)](https://developer.mozilla.org/en-US/docs/Web/API/Media_Source_Extensions_API)
-Create a rich streaming experience in the browser without any plugin by having full control of video and audio media stream.
+Permite que o JavaScript alimente os elementos `<video>` e `<audio>` com segmentos de mÃ­dia dinamicamente. Ã‰ a base tÃ©cnica do streaming adaptativo (HLS/DASH) usado por YouTube, Netflix e Twitch no navegador.
 
 ---
 
-## [Encrypted Media Extension (EME)](https://developer.mozilla.org/fr/docs/Web/API/Encrypted_Media_Extensions_API)
-A programming interface that allows playback of a video that is subject to a digital restrictions management scheme or more commonly know as digital right management.
+## [Encrypted Media Extensions (EME)](https://developer.mozilla.org/en-US/docs/Web/API/Encrypted_Media_Extensions_API)
+Interface padronizada entre o navegador e mÃ³dulos de descriptografia (CDM) para reproduzir conteÃºdo protegido por DRM sem depender de plugins antigos como Flash ou Silverlight.
 
 ---
 
 ## [WebRTC](https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API)
-Enables Web applications and sites to capture and optionally stream audio and/or video media, as well as to exchange arbitrary data between browsers without requiring an intermediary.
-
+ComunicaÃ§Ã£o em tempo real ponto a ponto (*peer-to-peer*) de Ã¡udio, vÃ­deo e dados arbitrÃ¡rios (`RTCDataChannel`) com baixÃ­ssima latÃªncia entre navegadores. Base de chamadas de vÃ­deo (Google Meet, Discord Web) e transferÃªncia direta de arquivos.
 
 ---
 
 ## [Chrome Sender API](https://developers.google.com/cast/docs/developers)
-If chromecast is available, you can stream a video/audio to your TV/Chromecast enabled device.
+SDK do Google Cast para web que permite descobrir dispositivos Chromecast na rede local e transmitir Ã¡udio ou vÃ­deo direto de uma aba para a TV.
 
 ---
 
 ## [AirPlay](https://developer.apple.com/documentation/webkitjs/adding_an_airplay_button_to_your_safari_media_controls)
-Consent to stream a media over AirPlay (like AppleTV).
+Permite expor controles nativos de transmissÃ£o AirPlay em players HTML5 no Safari para enviar mÃ­dia a Apple TVs e caixas de som compatÃ­veis.
 
 ---
 
 ## [Force Touch API](https://developer.apple.com/library/archive/documentation/AppleApplications/Conceptual/SafariJSProgTopics/RespondingtoForceTouchEventsfromJavaScript.html)
-With some Apple-specific hardware (like iPhone6S+ and Magic Trackpad) you can detect force pressure.
+Eventos proprietÃ¡rios do WebKit/Safari (`webkitmouseforcechanged`) que leem a intensidade de pressÃ£o aplicada em trackpads Force Touch da Apple.
 
 ---
 
 ## [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/)
-On iOS you can display an `.usdz` 3D asset using a native AR UI:
+No iOS/iPadOS, basta apontar um link `<a rel="ar">` para um arquivo 3D `.usdz` para abrir o objeto em Realidade Aumentada usando a interface nativa do sistema.
 
 <img src="images/arquick.jpg" width="400"/>
-
 
 ---
 
 ## [GamePad API](https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API)
-Allows to use a physical gamepad.
+ExpÃµe controles fÃ­sicos (Xbox, PlayStation, joysticks USB/Bluetooth) direto no JavaScript, lendo botÃµes, analÃ³gicos e atuadores de vibraÃ§Ã£o (*rumble*).
 
 ---
 
-## [WebUSB API](https://developers.google.com/web/updates/2016/03/access-usb-devices-on-the-web)
-Allows to access and use peripherals connected via USB.
+## [WebUSB API](https://developer.google.com/web/updates/2016/03/access-usb-devices-on-the-web)
+Permite que pÃ¡ginas web se comuniquem com perifÃ©ricos USB mediante permissÃ£o explÃ­cita do usuÃ¡rio (impressoras tÃ©rmicas, placas embarcadas, gravadores de firmware, instrumentos cientÃ­ficos).
 
 ---
 
-## [Web Bluetooth API](https://developers.google.com/web/updates/2015/07/interact-with-ble-devices-on-the-web)
-Allows to access and use bluetooth devices.
+## [Web Bluetooth API](https://developer.google.com/web/updates/2015/07/interact-with-ble-devices-on-the-web)
+Permite descobrir, parear e trocar dados com dispositivos Bluetooth Low Energy (BLE), como balanÃ§as, sensores cardÃ­acos, fitas de LED e microcontroladores.
 
 ---
 
-## [Web Locks API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Locks_API)
-Prevents display sleep and enables wake lock.
+## [Web Locks API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Locks_API) *(Nota tÃ©cnica sobre Wake Lock)*
+> **Nota tÃ©cnica:** O README original de 2020 misturou o link da **Web Locks API** (que coordena travas assÃ­ncronas de recursos compartilhados entre mÃºltiplas abas e *workers* da mesma origem, evitando *race conditions*) com a descriÃ§Ã£o da **[Screen Wake Lock API](https://developer.mozilla.org/en-US/docs/Web/API/Screen_Wake_Lock_API)** (que impede a tela de escurecer ou suspender durante receitas, mapas ou apresentaÃ§Ãµes). Hoje ambas existem e a Screen Wake Lock funciona em Chrome, Safari e Firefox.
 
 ---
 
 ## [Keyboard Lock](https://developer.mozilla.org/en-US/docs/Web/API/Keyboard/lock)
-While in fullscreen, allows to receive keys that are normally handled by the system or the browser like Cmd/Alt-Tab, or Esc.
+Quando a aplicaÃ§Ã£o estÃ¡ em tela cheia (*fullscreen*), permite capturar atalhos normalmente reservados ao sistema ou ao navegador (como `Esc` ou `Alt+Tab`), Ãºtil para jogos em nuvem e desktops remotos.
 
 ---
 
-## [Generic Sensor API](https://developers.google.com/web/updates/2017/09/sensors-for-the-web)
-Allows to use several sensors like Accelerometer, Gyroscope, AmbientLightSensor, and Magnetometer.
+## [Generic Sensor API](https://developer.google.com/web/updates/2017/09/sensors-for-the-web)
+Interface unificada de alto desempenho para ler sensores de hardware do dispositivo: acelerÃ´metro, giroscÃ³pio, sensor de luz ambiente (*AmbientLightSensor*) e magnetÃ´metro.
 
 ---
 
 ## [Credential Management API](https://developers.google.com/web/fundamentals/security/credential-management/)
-Enables to store and retrieve password credentials, it elso enables tap to sign in and automatic sign back, password sharing on multiple device and many more.
+Permite integrar o login do site ao cofre de credenciais do navegador (login automÃ¡tico, troca de conta em um toque e federaÃ§Ã£o). Evoluiu junto com a **Web Authentication API (WebAuthn)** para viabilizar as **Passkeys** (biometria e chaves criptogrÃ¡ficas sincronizadas sem senha).
 
 <img src="images/cmapi.png" width="444"/>
 
 ---
 
 ## [Clipboard API](https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API)
-Allows to read and write text and images into the OS clipboard buffer.
+API assÃ­ncrona (`navigator.clipboard`) para ler e gravar texto, HTML e imagens na Ã¡rea de transferÃªncia do sistema operacional com controle de permissÃ£o.
 
 ---
 
 ## [Presentation API](https://developer.mozilla.org/en-US/docs/Web/API/Presentation_API)
-Gives ability to access external presentation-type displays and use them for presenting web content.
+Permite renderizar conteÃºdo web dedicado em telas secundÃ¡rias (projetores, TVs ou monitores externos) separado do controle exibido na tela principal.
 
 ---
 
 ## [Screen Orientation API](https://www.w3.org/TR/screen-orientation/)
-Reads and locks screen orientation.
+Permite ler a orientaÃ§Ã£o atual da tela (retrato/paisagem) e travar a rotaÃ§Ã£o durante vÃ­deos ou jogos em tela cheia.
 
 ---
 
 ## [getUserMedia camera selection](https://paul.kinlan.me/pixel-4xl-infrared-sensor-via-getusermedia/)
-Select the input source when using camera/microphone (e.g front or back camera). On the Pixel 4XL we can even access the infrared camera (e.g for face detection).
+Via `navigator.mediaDevices.enumerateDevices()` e `getUserMedia()`, Ã© possÃ­vel escolher exatamente qual cÃ¢mera ou microfone capturar (frontal, traseira, grande-angular e, em alguns aparelhos como o Pixel 4XL, atÃ© a cÃ¢mera infravermelha).
 
 <img src="images/ir.png" width="300"/>
 
 ---
 
 ## [Pointer Lock (Mouse Lock)](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_Lock_API)
-Gives access to raw mouse movement, locks the target of mouse events to a single element, eliminates limits of how far mouse movement can go in a single direction, and removes the cursor from view. Obvious use cases are for first person or real time strategy games.
+Captura o movimento bruto (*raw delta*) do mouse, esconde o cursor e remove os limites da janela. Essencial para jogos em primeira pessoa (FPS), modelagem 3D e ambientes virtuais no navegador.
 
 ---
 
 ## [Theme Color](https://developers.google.com/web/updates/2014/11/Support-for-theme-color-in-Chrome-39-for-Android)
-Customise tab color (Android only).
+Via `<meta name="theme-color" content="#...">`, permite tingir a barra superior do navegador (hoje suportada tanto no Android quanto no Safari desktop/iOS, inclusive com suporte a `media="(prefers-color-scheme: dark)"`).
 
 <img src="images/theme.png" width="300"/>
 
 ---
 
 ## [Vibration API](https://developer.mozilla.org/en-US/docs/Web/API/Vibration_API)
-Provides access to the vibration mechanism of the hosting device.
+Aciona o motor de vibraÃ§Ã£o do aparelho (`navigator.vibrate([200, 100, 200])`) com padrÃµes customizados para feedback tÃ¡til em dispositivos suportados.
 
 ---
 
 ## [Web Coffee API](https://www.youtube.com/watch?v=dQw4w9WgXcQ)
-Use covfefe protocol to start coffee machines.
+Usa o protocolo `covfefe` para ligar cafeteiras direto do navegador. *(Spoiler: Ã© o clÃ¡ssico Easter Egg/Rickroll do repositÃ³rio original... e em `browser-2027` a piada continua viva: 7 anos depois, segue sem segundo implementador e com posiÃ§Ã£o "oppose" do WebKit.)*
 
 ---
 
 ## [Battery Status API](https://developer.mozilla.org/en-US/docs/Web/API/Battery_Status_API#Browser_compatibility)
-Allows access to see the battery level of the device's battery.
+Consulta nÃ­vel de carga e estado de carregamento da bateria (`navigator.getBattery()`). Por questÃµes de privacidade (*fingerprinting*), foi removida/restringida no Firefox e no Safari.
 
 ---
 
 ## [Page Visibility API](https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API)
-Provides an API to ask whether the current tab is visible or not.
+Informa (`document.visibilityState` e evento `visibilitychange`) se a aba estÃ¡ visÃ­vel ou em segundo plano, permitindo pausar vÃ­deos, animaÃ§Ãµes, WebSockets ou *polling* para economizar CPU e bateria.
 
 ---
 
 ## [Web Speech API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API/Using_the_Web_Speech_API)
-Enables web developers to incorporate speech recognition and speech synthesis.
+Oferece sÃ­ntese de voz (*Text-to-Speech* via `speechSynthesis`) e reconhecimento de fala (*Speech-to-Text* via `SpeechRecognition`). *(Em 2026, Chrome e Firefox passaram a suportar reconhecimento 100% on-device).*
 
 ---
 
 ## [Contacts API](https://web.dev/contact-picker/)
-Provides native UI to select contacts from your OS and retrieve informations.
+Abre um seletor nativo do sistema operacional (`navigator.contacts.select()`) para que o usuÃ¡rio escolha contatos especÃ­ficos e compartilhe apenas os campos autorizados (nome, e-mail, telefone) com o site.
 
 ---
 
-# Stuff under Origin Trial
+# O que estava em Origin Trial em 2020 (e como estÃ¡ hoje)
 
-## [Native File System](https://web.dev/native-file-system/)
-Allows access to the file system.
+## [Native File System â†’ File System Access API + OPFS](https://developer.mozilla.org/en-US/docs/Web/API/File_System_API)
+Saiu de Origin Trial e evoluiu para duas camadas complementares: a **File System Access API** (abrir, editar e salvar arquivos/pastas reais do disco no Chromium) e o **OPFS (Origin Private File System)**, um sistema de arquivos privado de altÃ­ssima velocidade suportado em **todos os navegadores modernos** (Chrome, Safari e Firefox).
 
 ---
 
 ## [Web OTP API](https://web.dev/web-otp/)
-Allows the site to read received SMS, for example for OTP and phone number validation.
+EvoluÃ§Ã£o da antiga *SMS Receiver API*. Permite que o navegador leia cÃ³digos de verificaÃ§Ã£o (OTP) recebidos via SMS formatados com o domÃ­nio do site e preencha automaticamente o campo de autenticaÃ§Ã£o.
 
 ---
 
-## [Badging API](https://web.dev/badging-api/)
-Allows to set badge in OS in places like shelf or homescreen.
+## [Badging API](https://developer.mozilla.org/en-US/docs/Web/API/Badging_API)
+Permite exibir contadores numÃ©ricos ou pontos de notificaÃ§Ã£o (`navigator.setAppBadge()`) diretamente no Ã­cone do app instalado na Ã¡rea de trabalho, dock ou tela inicial.
 
 ---
 
-## [Web NFC](https://web.dev/nfc/)
-Provide sites the ability to read and write to NFC tags.
+## [Web NFC](https://developer.mozilla.org/en-US/docs/Web/API/Web_NFC_API)
+Permite ler e gravar etiquetas NFC (tags NDEF) aproximando o celular, Ãºtil para controle de estoque, crachÃ¡s, museus e check-in fÃ­sico direto via navegador Android.
 
 ---
 
+## ContinuaÃ§Ã£o (2026/2027)
+
+Quer explorar as novas capacidades modernas dos navegadores (WebGPU, View Transitions, Anchor Positioning, CSS computÃ¡vel, Prompt API, WebMCP, Temporal e Interop 2027)?
+
+ðŸ‘‰ Acesse **[LucasArgate/browser-2027 (README em pt-BR)](https://github.com/LucasArgate/browser-2027)**.
