@@ -1,3 +1,5 @@
+> 🇧🇷 **[Leia a versão técnica explicada em Português (pt-BR)](README.pt-BR.md)** | 🚀 **Continuação 2027:** [LucasArgate/browser-2027](https://github.com/LucasArgate/browser-2027)
+
 It's 2020, and browsers can do amazing stuff.  
 
 This repo contains a non-exhaustive list of less-known features implemented in browsers **today**.
