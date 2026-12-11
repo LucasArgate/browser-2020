@@ -1,4 +1,4 @@
-> ðŸ‡§ðŸ‡· **[Leia a versÃ£o tÃ©cnica explicada em PortuguÃªs (pt-BR)](README.md)** | ðŸš€ **ContinuaÃ§Ã£o 2027:** [LucasArgate/browser-2027](https://github.com/LucasArgate/browser-2027)
+> 🇧🇷 **[Leia a versão técnica explicada em Português (pt-BR)](README.md)** | 🚀 **Continuação 2027:** [LucasArgate/browser-2027](https://github.com/LucasArgate/browser-2027)
 
 It's 2020, and browsers can do amazing stuff.  
 
